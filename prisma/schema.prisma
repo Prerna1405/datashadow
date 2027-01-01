@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model ScanRecord {
+  id                  String   @id @default(cuid())
+  fileName            String
+  fileType            String
+  mimeType            String
+  fileSize            Int
+  sha256              String
+  scanStatus          String   @default("completed")
+  metadataCount       Int
+  riskLevel           String
+  riskSummary         String
+  riskReasonsJson     String
+  metadataJson        String
+  warningsJson        String   @default("[]")
+  cleaningHistoryJson String?
+  createdAt           DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([riskLevel])
+}
+
+model AppSettings {
+  id                 String   @id @default("default")
+  saveHistory        Boolean  @default(true)
+  maxFileSizeMb      Int      @default(25)
+  autoCleanTempFiles Boolean  @default(true)
+  updatedAt          DateTime @updatedAt
+}

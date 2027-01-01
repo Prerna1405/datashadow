@@ -1,0 +1,6 @@
+{
+  "name": "DataShadow",
+  "description": "Discover and remove hidden personal information and metadata from images, PDFs, and Office documents locally.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
